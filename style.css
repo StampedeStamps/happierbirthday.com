@@ -1,0 +1,66 @@
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;overflow-wrap:break-word}
+img,svg{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--focus,#1a5fb4);outline-offset:3px;border-radius:3px}
+.skip{position:absolute;left:-9999px;top:0;padding:.75rem 1rem;background:#fff;color:#000;z-index:20;font-weight:700}
+.skip:focus{left:1rem;top:1rem}
+.visually-hidden{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.wrap{width:100%;max-width:var(--wrap,70rem);margin:0 auto;padding:0 1.25rem}
+.show-sm{display:none}
+@media (max-width:620px){.hide-sm{display:none!important}.show-sm{display:inline!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* Happier Birthday: deep plum ink on white cake, candle yellow, frosting pink, balloon blue; the countdown number is the hero. */
+:root{--ink:#2A1F3D;--cake:#FFFDF9;--frosting:#E8457A;--frosting-soft:#FFE3EC;--candle:#FFB703;--balloon:#2E6BDE;--mint:#1FA884;--rule:#EFE4EA;--mute:#5A4E6B;--focus:#2E6BDE;
+--display:"Fredoka",system-ui,-apple-system,"Segoe UI",sans-serif;--sans:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;--wrap:70rem}
+body{font-family:var(--sans);font-size:1.0938rem;line-height:1.6;color:var(--ink);background:var(--cake)}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.1;margin:0 0 .5em}
+p{margin:0 0 1em;max-width:60ch}
+a{color:var(--balloon)}
+.site-head .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:4.5rem}
+.brand{display:flex;align-items:center;gap:.55rem;font-family:var(--display);font-weight:600;font-size:1.35rem;text-decoration:none;color:var(--ink);white-space:nowrap}
+.brand svg{width:2.1rem;height:2.1rem}
+.head-link{font-weight:700;text-decoration:none}
+.head-link:hover{text-decoration:underline}
+.hero{position:relative;padding:clamp(2rem,5vw,4rem) 0 clamp(3rem,6vw,5rem);overflow:hidden}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,6vw,5rem);align-items:center}
+.tagline{font-family:var(--display);font-weight:500;font-size:1.15rem;color:#C2255C;margin-bottom:.6rem}
+.hero h1{font-size:clamp(2.5rem,6vw,4.4rem);letter-spacing:-.01em}
+.hero .lede{font-size:1.2rem;color:var(--mute)}
+.confetti{position:absolute;inset:0;pointer-events:none;opacity:.9}
+.card{position:relative;background:#fff;border:2px solid var(--ink);border-radius:1.25rem;padding:1.5rem;box-shadow:8px 8px 0 var(--ink)}
+.card h2{font-size:1.5rem;margin-bottom:1rem}
+.count{display:flex;align-items:flex-end;gap:1rem;margin-bottom:1rem}
+.count svg{width:3rem;height:5rem;flex:none}
+.flame{transform-origin:50% 90%;animation:flicker 1.6s ease-in-out infinite alternate}
+@keyframes flicker{from{transform:scale(1,1) rotate(-2deg)}to{transform:scale(.92,1.08) rotate(2deg)}}
+.num{font-family:var(--display);font-weight:700;font-size:clamp(4.5rem,11vw,7.5rem);line-height:.9;color:var(--frosting);font-variant-numeric:tabular-nums}
+.num-label{font-family:var(--display);font-weight:500;font-size:1.1rem;color:var(--mute);padding-bottom:.6rem}
+.fields{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.8fr) auto;gap:.6rem;align-items:end}
+.fields label{display:block;font-weight:700;font-size:.95rem;margin-bottom:.25rem}
+.fields select{width:100%;font:inherit;font-size:1rem;padding:.6rem .5rem;border:2px solid var(--ink);border-radius:.6rem;background:#fff;color:var(--ink);min-height:2.85rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:600;font-size:1.05rem;text-decoration:none;border-radius:.75rem;padding:.7rem 1.2rem;border:2px solid var(--ink);min-height:2.85rem;line-height:1.2;cursor:pointer}
+.btn-solid{background:var(--candle);color:var(--ink)}
+.btn-solid:hover{background:#FFC93D}
+.btn-blue{background:var(--balloon);color:#fff;border-color:var(--balloon)}
+.btn-blue:hover{background:#2359BF;border-color:#2359BF}
+.result{margin:1rem 0 .25rem;font-weight:800;font-size:1.15rem;min-height:1.6em}
+.tip{margin:0;color:var(--mute)}
+.privacy{margin:.9rem 0 0;font-size:.9rem;color:var(--mute)}
+.band{padding:clamp(2.75rem,6vw,4.5rem) 0}
+.band h2{font-size:clamp(1.8rem,3.6vw,2.6rem)}
+.fao{background:var(--frosting-soft);border-block:2px solid var(--ink)}
+.fao .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:2rem;align-items:center}
+.tips{list-style:none;margin:2rem 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem 3rem}
+.tips li{display:grid;grid-template-columns:2rem minmax(0,1fr);gap:.75rem}
+.tips svg{width:2rem;height:2rem}
+.tips h3{font-size:1.3rem;margin-bottom:.25rem}
+.tips p{margin:0;color:var(--mute)}
+.history{border-top:2px dashed var(--rule)}
+.site-foot{padding:2rem 0;color:var(--mute);font-size:.95rem}
+.site-foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.75rem}
+.notfound{padding:clamp(3rem,10vw,7rem) 0}
+@media (max-width:880px){.hero .wrap,.fao .wrap{grid-template-columns:1fr}.tips{grid-template-columns:1fr}}
+@media (max-width:480px){.fields{grid-template-columns:1fr 1fr}.fields .btn{grid-column:1/-1}.card{box-shadow:5px 5px 0 var(--ink)}}
