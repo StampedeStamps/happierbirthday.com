@@ -9,6 +9,11 @@ a{color:inherit}
 .visually-hidden{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .wrap{width:100%;max-width:var(--wrap,70rem);margin:0 auto;padding:0 1.25rem}
 .show-sm{display:none}
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.js .rv.in{opacity:1;transform:none}
+.js .rv.d1{transition-delay:.08s}.js .rv.d2{transition-delay:.16s}.js .rv.d3{transition-delay:.24s}
+.callbar{display:none}
+@media print{.js .rv{opacity:1;transform:none}}
 @media (max-width:620px){.hide-sm{display:none!important}.show-sm{display:inline!important}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 
@@ -62,5 +67,24 @@ a{color:var(--balloon)}
 .site-foot{padding:2rem 0;color:var(--mute);font-size:.95rem}
 .site-foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.75rem}
 .notfound{padding:clamp(3rem,10vw,7rem) 0}
-@media (max-width:880px){.hero .wrap,.fao .wrap{grid-template-columns:1fr}.tips{grid-template-columns:1fr}}
+/* v2 (2026-11-26): sticky header with nav, confetti-dot hero, softer sticker cards, tip cards, bouncy buttons */
+html{scroll-behavior:smooth;scroll-padding-top:5rem}
+.site-head{position:sticky;top:0;z-index:10;background:rgba(255,253,249,.88);-webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px);border-bottom:2px solid var(--ink)}
+.nav{display:flex;align-items:center;gap:1.4rem}
+.nav a{font-weight:800;text-decoration:none;color:var(--ink);padding:.3rem 0;border-bottom:3px solid transparent;transition:border-color .2s}
+.nav a:hover{border-bottom-color:var(--frosting)}
+.nav .head-link{color:var(--balloon)}
+.hero{background:radial-gradient(circle at 12% 18%,rgba(255,183,3,.35) 0 .55rem,transparent .6rem),radial-gradient(circle at 88% 12%,rgba(232,69,122,.28) 0 .8rem,transparent .85rem),radial-gradient(circle at 70% 92%,rgba(46,107,222,.25) 0 .6rem,transparent .65rem),radial-gradient(44rem 26rem at 90% 0,var(--frosting-soft),transparent 65%),var(--cake)}
+.btn{transition:transform .15s,box-shadow .15s,background .2s;box-shadow:0 3px 0 var(--ink)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 5px 0 var(--ink)}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.card{transform:rotate(.6deg);transition:transform .3s}
+.card:hover{transform:rotate(0)}
+.tips li{background:#fff;border:2px solid var(--ink);border-radius:1rem;padding:1.1rem 1.2rem;box-shadow:4px 4px 0 var(--ink);transition:transform .2s,box-shadow .2s}
+.tips li:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.tips{gap:1.5rem}
+.history{background:linear-gradient(180deg,var(--cake),var(--frosting-soft))}
+.site-foot{border-top:2px solid var(--ink)}
+@media (max-width:620px){.nav{gap:.9rem}}
+@media (max-width:880px){.card{transform:none}.hero .wrap,.fao .wrap{grid-template-columns:1fr}.tips{grid-template-columns:1fr}}
 @media (max-width:480px){.fields{grid-template-columns:1fr 1fr}.fields .btn{grid-column:1/-1}.card{box-shadow:5px 5px 0 var(--ink)}}
